@@ -1,5 +1,6 @@
 import { getJSON, send, afmOk } from './_util.js';
 const BASE = 'https://diavgeia.gov.gr/opendata';
+const ORG = globalThis.__ORG || (globalThis.__ORG = new Map());
 const dt = x => x.toISOString().slice(0, 19);
 const findAmount = o => { if (!o || typeof o !== 'object') return null; if (typeof o.amount === 'number') return o.amount;
   for (const v of Object.values(o)) { const a = findAmount(v); if (a != null) return a; } return null; };
@@ -34,9 +35,16 @@ export default async function handler(req, res) {
       const r = await getJSON(`${BASE}/search.json?term=${encodeURIComponent(q)}&size=100&sort=recent`);
       decisions = r.data?.decisions || []; total = r.data?.info?.total || decisions.length;
     }
-    const ids = [...new Set(decisions.map(x => x.organizationId))].slice(0, 60);
-    const names = {};
-    await Promise.all(ids.map(id => getJSON(`${BASE}/organizations/${id}.json`).then(r => { if (r.data?.label) names[id] = r.data.label; }).catch(() => {})));
+    const ids = [...new Set(decisions.map(x => x.organizationId))].filter(id => !ORG.has(id)).slice(0, 200);
+    for (let k = 0; k < ids.length; k += 12) {
+      await Promise.all(ids.slice(k, k + 12).map(async id => {
+        for (let t = 0; t < 2; t++) {
+          const r = await getJSON(`${BASE}/organizations/${id}.json`).catch(() => ({}));
+          if (r.data?.label) { ORG.set(id, r.data.label); return; }
+        }
+      }));
+    }
+    const names = Object.fromEntries(ORG);
     const items = decisions.map(x => ({
       ada: x.ada, subject: x.subject, date: x.issueDate, type: x.decisionTypeId,
       org: names[x.organizationId] || `Φορέας ${x.organizationId}`,
