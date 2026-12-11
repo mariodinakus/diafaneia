@@ -43,6 +43,6 @@ export default async function handler(req, res) {
       await sleep(400);
     }
     send(res, { source: 'ΚΗΜΔΗΣ', years: Y, total, items, failedYears: failed,
-      warning: limited ? 'Το ΚΗΜΔΗΣ περιόρισε τα αιτήματα· εμφανίζονται μερικά αποτελέσματα.' : failed.length ? `Το ΚΗΜΔΗΣ δεν έδωσε στοιχεία για: ${failed.join(', ')}` : undefined }, limited || failed.length ? 0 : 3600);
+      warning: limited ? 'Το ΚΗΜΔΗΣ περιόρισε τα αιτήματα· εμφανίζονται μερικά αποτελέσματα.' : failed.length ? `Το ανοιχτό API του ΚΗΜΔΗΣ δεν διαθέτει στοιχεία για: ${failed.join(', ')} (καλύπτει κυρίως από 2023 και μετά)` : undefined }, limited || failed.length ? 0 : 3600);
   } catch (e) { send(res, { source: 'ΚΗΜΔΗΣ', error: String(e), items }, 0); }
 }

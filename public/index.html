@@ -114,12 +114,45 @@ td small{color:var(--mut);display:block;margin-top:4px;font-size:12px}
 .share{display:inline-block;min-width:90px}.share i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--acc));margin-top:5px}
 .stat{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}.stat.a{background:#ecfdf5;color:#059669}.stat.i{background:#f2f4f7;color:#667085}
 .retry{margin:14px 20px}
+
+/* ===== modern layer ===== */
+html[data-theme=dark]{--bg:#070b16;--card:#0e1526;--ink:#e6ecff;--mut:#8b97b5;--line:#1b2540}
+html[data-theme=dark] body{background:radial-gradient(900px 500px at 10% -10%,#13204180,transparent),var(--bg)}
+html[data-theme=dark] .card,html[data-theme=dark] .kpi,html[data-theme=dark] .entity{background:linear-gradient(180deg,#111a2e,#0d1424);box-shadow:0 0 0 1px #1b2540,0 20px 40px rgba(0,0,0,.35)}
+html[data-theme=dark] th{background:#0f1729;color:#6f7da0}
+html[data-theme=dark] tbody tr:hover td{background:#121c33}
+html[data-theme=dark] td a{color:#dbe5ff}
+html[data-theme=dark] .sg{background:#0f1729;border-color:#1b2540}
+html[data-theme=dark] .chart .gl{stroke:#1b2540}html[data-theme=dark] .chart .vl{fill:#e6ecff}
+html[data-theme=dark] .btn.ghost{background:#111a2e;color:#e6ecff;border-color:#24304f}
+html[data-theme=dark] .paste textarea{background:#0b1222;border-color:#2a3a66;color:#e6ecff}
+html[data-theme=dark] .pill{background:#17213a;color:#9fb0d6}
+html[data-theme=dark] .top .tr{background:#17213a}
+html[data-theme=dark] .warn{background:#2a1f08;border-color:#4a3510;color:#fbbf24}
+html[data-theme=dark] .skel{background:linear-gradient(90deg,#141d33,#1b2744,#141d33);background-size:200% 100%}
+.card,.kpi{transition:transform .25s,box-shadow .25s}
+.kpi:hover,.card:hover{transform:translateY(-2px)}
+.tbar{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(16px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .3s}
+.tbar.on{transform:none}
+.tbar .wrap{display:flex;align-items:center;gap:14px;padding:10px 24px}
+.tbar b{font-size:13px;letter-spacing:.12em}
+.tbar nav{display:flex;gap:4px;justify-content:flex-start}
+.tbar nav a{font-size:13px;color:var(--mut);padding:6px 10px;border-radius:8px}
+.tbar nav a:hover{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--ink);text-decoration:none}
+.tbar .mini{margin-left:auto;font-size:13px;color:var(--mut)}
+.icon-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.tbar .icon-btn{border-color:var(--line);background:var(--card);color:var(--ink)}
+.bm{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:11px;font-weight:700;font-size:14px;color:#fff!important;background:linear-gradient(135deg,#8b5cf6,#3b6cf6);box-shadow:0 6px 18px rgba(139,92,246,.4);cursor:grab;text-decoration:none!important}
+.bmrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 20px;border-top:1px dashed var(--line)}
+.bmrow p{margin:0;flex:1;min-width:240px;font-size:13px;color:var(--mut);line-height:1.5}
+section[id]{scroll-margin-top:70px}
+
 footer{color:#98a2b3;font-size:12px;text-align:center;padding:24px 0 10px}
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2,.g32{grid-template-columns:1fr}h1{font-size:32px}.srcs{display:none}}
 </style></head><body>
 <section class="hero"><div class="wrap">
  <nav><div class="brand"><span class="logo">Δ</span>ΔΙΑΦΑΝΕΙΑ</div>
-  <div class="srcs"><span><i></i>ΚΗΜΔΗΣ</span><span><i></i>Διαύγεια</span><span><i style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></i>ΓΕΜΗ</span></div></nav>
+  <div style="display:flex;gap:10px;align-items:center"><div class="srcs"><span><i></i>ΚΗΜΔΗΣ</span><span><i></i>Διαύγεια</span><span><i style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></i>ΓΕΜΗ</span></div><button class="icon-btn" data-theme-toggle title="Σκούρο/φωτεινό">◐</button></div></nav>
  <h1>Ποιος παίρνει <em>δημόσιο χρήμα</em>;</h1>
  <p class="sub">Βάλε ένα ΑΦΜ και δες σε δευτερόλεπτα τις συμβάσεις, τις πληρωμές και τις αποφάσεις του Δημοσίου προς την εταιρεία.</p>
  <form class="search" id="f"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a1228" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" inputmode="numeric" maxlength="12" placeholder="ΑΦΜ εταιρείας, 9 ψηφία" autofocus></label><button>Αναζήτηση</button></form>
@@ -129,6 +162,7 @@ footer{color:#98a2b3;font-size:12px;text-align:center;padding:24px 0 10px}
   <button class="chip" data-ex="996857487">Reporters United</button>
  </div>
 </div></section>
+<div class="tbar" id="tbar"><div class="wrap"><b>ΔΙΑΦΑΝΕΙΑ</b><nav><a href="#s-gemi">ΓΕΜΗ</a><a href="#s-charts">Γραφήματα</a><a href="#s-sig">Μοτίβα</a><a href="#s-k">Συμβάσεις</a><a href="#s-d">Αποφάσεις</a></nav><span class="mini" id="tmini"></span><button class="icon-btn" data-theme-toggle>◐</button></div></div>
 <main><div class="wrap">
  <div class="entity" id="ent"><div class="avatar" id="av">Δ</div><div><h2 id="en">–</h2><p id="ep">–</p></div><span class="sp"></span><button class="btn ghost" id="share">Αντιγραφή συνδέσμου</button></div>
  <div class="kpis">
@@ -139,17 +173,17 @@ footer{color:#98a2b3;font-size:12px;text-align:center;padding:24px 0 10px}
  </div>
  <div id="start" class="card"><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b>Ξεκίνα με ένα ΑΦΜ</b>Ή πάτα ένα από τα παραδείγματα επάνω.</div></div>
  <div id="res" style="display:none">
- <div class="card" id="c-gemi"><h3>Διοίκηση & εταίροι <span class="tag g">ΓΕΜΗ</span><span class="sp"></span><a class="raw" data-raw="gemi">raw</a></h3><div class="body"></div></div>
- <div class="grid2">
+ <section id="s-gemi"></section><div class="card" id="c-gemi"><h3>Διοίκηση & εταίροι <span class="tag g">ΓΕΜΗ</span><span class="sp"></span><a class="raw" data-raw="gemi">raw</a></h3><div class="body"></div></div>
+ <section id="s-charts"></section><div class="grid2">
   <div class="card"><h3>Αξία συμβάσεων ανά έτος <span class="tag">ΚΗΜΔΗΣ</span></h3><div id="ch1" class="chart"></div></div>
   <div class="card"><h3>Αποφάσεις ανά έτος <span class="tag t">Διαύγεια</span></h3><div id="ch2" class="chart"></div></div>
  </div>
- <div class="card"><h3>Μοτίβα & σήματα <span class="tag" style="background:#fef2f2;color:#dc2626">Αυτόματη ανάλυση</span></h3><div id="sig" class="sig"></div><div class="disc">Τα σήματα είναι στατιστικές ενδείξεις για περαιτέρω έλεγχο, όχι απόδειξη παρατυπίας.</div></div>
- <div class="g32">
+ <section id="s-sig"></section><div class="card"><h3>Μοτίβα & σήματα <span class="tag" style="background:#fef2f2;color:#dc2626">Αυτόματη ανάλυση</span></h3><div id="sig" class="sig"></div><div class="disc">Τα σήματα είναι στατιστικές ενδείξεις για περαιτέρω έλεγχο, όχι απόδειξη παρατυπίας.</div></div>
+ <section id="s-k"></section><div class="g32">
   <div class="card" id="c-khmdhs"><h3>Συμβάσεις <span class="tag">ΚΗΜΔΗΣ</span><span class="sp"></span><a class="raw" data-raw="khmdhs">raw</a></h3><div class="body"></div></div>
   <div class="card"><h3>Ποιοι φορείς πληρώνουν <span class="tag">ΚΗΜΔΗΣ</span></h3><div id="topo" class="top"></div></div>
  </div>
- <div class="card" id="c-diavgeia"><h3>Αποφάσεις & πληρωμές <span class="tag t">Διαύγεια</span><span class="sp"></span><a class="raw" data-raw="diavgeia">raw</a></h3><div class="body"></div></div>
+ <section id="s-d"></section><div class="card" id="c-diavgeia"><h3>Αποφάσεις & πληρωμές <span class="tag t">Διαύγεια</span><span class="sp"></span><a class="raw" data-raw="diavgeia">raw</a></h3><div class="body"></div></div>
  </div>
  <footer>Ανοιχτά δεδομένα από ΚΗΜΔΗΣ, Διαύγεια και ΓΕΜΗ · τα ποσά συμβάσεων είναι χωρίς ΦΠΑ</footer>
 </div></main>
@@ -193,7 +227,7 @@ function chart(el,data,fmt,c1,c2,unit){
   s+=`<text class="xl" x="${x+bw/2}" y="${H-4}" text-anchor="middle">${y}</text>`;});
  $(el).innerHTML=s+'</svg>';$(el).classList.add('fade');
 }
-function entity(name,meta){$('#ent').classList.add('on');$('#en').textContent=name;$('#ep').textContent=meta;$('#av').textContent=(name||'Δ').replace(/[^Α-ΩA-Z0-9]/gi,'').slice(0,1).toUpperCase()||'Δ';}
+function entity(name,meta){const tm=document.getElementById('tmini');if(tm)tm.textContent=name;$('#ent').classList.add('on');$('#en').textContent=name;$('#ep').textContent=meta;$('#av').textContent=(name||'Δ').replace(/[^Α-ΩA-Z0-9]/gi,'').slice(0,1).toUpperCase()||'Δ';}
 async function gemiDetail(id){
  skel(body('gemi'));const d=await api(`/api/gemi?id=${id}`);raw.gemi=d;
  const c=d.company||{};const ps=arr(d.persons);entity(c.coNameEl||c.name,`ΑΦΜ ${c.afm||''} · ΓΕΜΗ ${c.arGemi||id} · ${c.legalType?.descr||''} · ${c.status?.descr||''}`);
@@ -268,7 +302,7 @@ function gemiPasteBox(afm,force){
  const saved=!force&&LS.get('gemi:'+afm);if(saved)return renderGemiManual(saved,afm);
  body('gemi').innerHTML=`<div class="paste fade"><div class="steps" style="margin-top:14px"><span><b>1</b>Άνοιξε τη σελίδα της εταιρείας στο ΓΕΜΗ</span><span><b>2</b>Ctrl+A και Ctrl+C</span><span><b>3</b>Επικόλλησε εδώ</span></div>
  <textarea id="gtxt" placeholder="Επικόλλησε εδώ όλο το κείμενο της σελίδας ΓΕΜΗ…"></textarea>
- <div class="prow"><button class="btn" data-copy="${esc(afm)}">Άνοιγμα ΓΕΜΗ ↗</button><span style="color:var(--mut);font-size:12px">Μόλις επικολλήσεις, η ανάλυση γίνεται αυτόματα.</span></div></div>`;
+ <div class="prow"><button class="btn" data-copy="${esc(afm)}">Άνοιγμα ΓΕΜΗ ↗</button><span style="color:var(--mut);font-size:12px">Μόλις επικολλήσεις, η ανάλυση γίνεται αυτόματα.</span></div></div>${bmHTML()}`;
  $('#gtxt').addEventListener('input',e=>{const g=parseGemi(e.target.value);if(g.people.length){if(g.afm&&afm&&g.afm!==afm)toast(`Προσοχή: το ΑΦΜ της σελίδας είναι ${g.afm}`);LS.set('gemi:'+afm,g);renderGemiManual(g,afm);toast(`Βρέθηκαν ${g.people.length} πρόσωπα`);}});
 }
 
@@ -308,6 +342,23 @@ function signals(){
  $('#sig').innerHTML=out.length?out.map(s=>`<div class="sg lv-${s.lv} fade"><div class="h">● ${s.h}<span style="margin-left:auto;opacity:.8">${L[s.lv]}</span></div><div class="big">${s.big}</div><div class="t">${s.t}</div><div class="x">${s.x}</div></div>`).join(''):'<div class="msg">Χωρίς αρκετά δεδομένα.</div>';
 }
 
+
+// ===== theme =====
+(function(){let t=null;try{t=localStorage.getItem('theme')}catch{}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();
+document.addEventListener('click',e=>{if(e.target.closest('[data-theme-toggle]')){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch{}}});
+addEventListener('scroll',()=>$('#tbar').classList.toggle('on',scrollY>260),{passive:true});
+// ===== ΓΕΜΗ με ένα κλικ (bookmarklet) =====
+const APP=location.origin+'/';
+const BOOKMARKLET="javascript:(()=>{if(!/businessportal\\.gr/.test(location.host)){alert('Άνοιξε πρώτα τη σελίδα μιας εταιρείας στο ΓΕΜΗ');return}const t=document.body.innerText.slice(0,15000);window.open('"+APP+"#gemi='+encodeURIComponent(t),'_blank')})()";
+function bmHTML(){return `<div class="bmrow"><a class="bm" href="${BOOKMARKLET.replace(/"/g,'&quot;')}" onclick="event.preventDefault();toast('Σύρε το κουμπί στη γραμμή σελιδοδεικτών')">⚡ ΓΕΜΗ → ΔΙΑΦΑΝΕΙΑ</a><p><b style="color:var(--ink)">Χωρίς αντιγραφή:</b> σύρε το κουμπί στη γραμμή σελιδοδεικτών (μία φορά). Μετά, σε οποιαδήποτε σελίδα εταιρείας στο ΓΕΜΗ πατάς τον σελιδοδείκτη και η εταιρεία ανοίγει εδώ με διοίκηση και εταίρους.</p></div>`;}
+function fromHash(){
+ const m=location.hash.match(/^#gemi=(.*)$/s);if(!m)return false;
+ let txt='';try{txt=decodeURIComponent(m[1])}catch{return false}
+ history.replaceState(null,'',location.pathname);
+ const g=parseGemi(txt);if(!g.afm){toast('Δεν βρέθηκε ΑΦΜ στη σελίδα ΓΕΜΗ');return false}
+ LS.set('gemi:'+g.afm,g);$('#q').value=g.afm;run();toast(`ΓΕΜΗ: ${g.people.length} πρόσωπα για ${g.name||g.afm}`);return true;
+}
+
 function run(){const q=$('#q').value.trim().replace(/\s/g,'');if(!q)return;
  STATE.k=STATE.d=null;$('#sig').innerHTML='<div class="skel" style="width:100%"></div>';
  $('#start').style.display='none';$('#res').style.display='';
@@ -317,5 +368,6 @@ function run(){const q=$('#q').value.trim().replace(/\s/g,'');if(!q)return;
  gemi(q);khmdhs(q);diavgeia(q).then(()=>{if($('#en').textContent.startsWith('ΑΦΜ')&&$('#ep').textContent.startsWith('Φόρτωση'))$('#ep').textContent=`Ανάδοχος / δικαιούχος · τελευταία ${YEARS} ${YEARS>1?'χρόνια':'χρόνος'}`;});}
 $('#f').onsubmit=e=>{e.preventDefault();run();};
 const P=new URLSearchParams(location.search);if(P.get('y')){YEARS=+P.get('y');document.querySelectorAll('[data-y]').forEach(b=>b.classList.toggle('on',+b.dataset.y===YEARS));}
-if(P.get('afm')){$('#q').value=P.get('afm');run();}
+if(!fromHash()&&P.get('afm')){$('#q').value=P.get('afm');run();}
+addEventListener('hashchange',fromHash);
 </script></body></html>
