@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   const { q = '', years = 5 } = req.query;
   const Y = Math.max(1, Math.min(+years || 5, 10));
   try {
-    let decisions = [], total = 0, byYear = {};
+    let decisions = [], total = 0, byYear = {}, missing = {};
     if (afmOk(q)) {
       const Y0 = new Date().getFullYear() - Y + 1, now = new Date();
       const windows = [];
@@ -16,12 +16,15 @@ export default async function handler(req, res) {
         if (f <= now) windows.push([f, t > now ? now : t, y]);
       }
       const n = windows.length;
-      for (let k = 0; k < n; k += 6) {
-        const rs = await Promise.all(windows.slice(k, k + 6).map(([f, t, y]) => {
+      for (let k = 0; k < n; k += 4) {
+        const rs = await Promise.all(windows.slice(k, k + 4).map(([f, t, y]) => {
           const query = `receiverAFM:"${q.trim()}" AND issueDate:[DT(${dt(f)}) TO DT(${dt(t)})]`;
-          return getJSON(`${BASE}/search/advanced.json?q=${encodeURIComponent(query)}&size=50&sort=recent`).then(r => ({ r, y }));
+          const url = `${BASE}/search/advanced.json?q=${encodeURIComponent(query)}&size=50&sort=recent`;
+          const once = () => getJSON(url).catch(() => ({ ok: false }));
+          return once().then(r => r.ok && r.data?.info ? r : new Promise(z => setTimeout(z, 800)).then(once)).then(r => ({ r, y }));
         }));
         for (const { r, y } of rs) {
+          if (!r.ok || !r.data?.info) { (missing[y] = (missing[y] || 0) + 1); continue; }
           const c = r.data?.info?.total || 0; total += c;
           byYear[y] = (byYear[y] || 0) + c;
           decisions.push(...(r.data?.decisions || []));
@@ -39,6 +42,7 @@ export default async function handler(req, res) {
       org: names[x.organizationId] || `Φορέας ${x.organizationId}`,
       url: x.documentUrl || `https://diavgeia.gov.gr/decision/view/${x.ada}`, amount: findAmount(x.extraFieldValues)
     })).sort((a, b) => b.date - a.date);
-    send(res, { source: 'Διαύγεια', years: Y, total, byYear, items }, 3600);
+    const miss = Object.keys(missing);
+    send(res, { source: 'Διαύγεια', years: Y, total, byYear, items, warning: miss.length ? `Η Διαύγεια δεν απάντησε για μέρος των ετών: ${miss.join(', ')}` : undefined }, miss.length ? 0 : 3600);
   } catch (e) { send(res, { source: 'Διαύγεια', error: String(e) }, 0); }
 }
