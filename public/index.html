@@ -181,6 +181,7 @@ $('#share').onclick=()=>navigator.clipboard?.writeText(location.href).then(()=>t
 const arr=d=>Array.isArray(d)?d:(d?.searchResults||d?.results||d?.content||d?.companies||[]);
 function yearRange(){const now=new Date().getFullYear(),o={};for(let y=now-YEARS+1;y<=now;y++)o[y]=0;return o;}
 function chart(el,data,fmt,c1,c2,unit){
+ if(!Object.values(data).some(v=>v>0)){$(el).innerHTML='<div class="empty" style="padding:50px 20px"><b style="font-size:14px">Χωρίς δεδομένα στην περίοδο</b>Δοκίμασε μεγαλύτερη περίοδο.</div>';return;}
  const ys=Object.keys(data).sort(),W=600,H=180,pl=38,pb=22,pt=18,n=ys.length,mx=Math.max(...ys.map(y=>data[y]),1);
  const nice=Math.pow(10,Math.floor(Math.log10(mx))),top=Math.ceil(mx/nice)*nice||1,bw=Math.min(54,(W-pl)/n*.55),step=(W-pl)/n;
  const id='g'+Math.random().toString(36).slice(2,7);
