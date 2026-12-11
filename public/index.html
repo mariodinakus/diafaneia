@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ΔΙΑΦΑΝΕΙΑ · Ποιος παίρνει δημόσιο χρήμα</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0a1228;--mut:#667085;--line:#eaedf3;--navy:#07142b;--acc:#3b6cf6;--acc2:#06b6d4;--teal:#10b981;--vio:#8b5cf6;--warn:#b45309;--bad:#dc2626;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1220px;margin:0 auto}
+/* HERO */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:26px 24px 120px}
+.hero:before{content:"";position:absolute;inset:-40%;background:
+ radial-gradient(40% 50% at 20% 30%,rgba(59,108,246,.55),transparent 70%),
+ radial-gradient(35% 45% at 85% 20%,rgba(6,182,212,.45),transparent 70%),
+ radial-gradient(30% 40% at 60% 90%,rgba(139,92,246,.35),transparent 70%);
+ filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+@keyframes drift{to{transform:translate(4%,3%) rotate(6deg)}}
+.hero .wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.14em;font-size:14px}
+.logo{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 200deg,#3b6cf6,#06b6d4,#8b5cf6,#3b6cf6);display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 6px 20px rgba(59,108,246,.5)}
+.srcs{display:flex;gap:6px}.srcs span{font-size:11px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#dbe7ff}
+.srcs i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#34d399;margin-right:6px;box-shadow:0 0 8px #34d399}
+h1{font-size:46px;line-height:1.05;margin:46px 0 12px;font-weight:800;letter-spacing:-.035em;max-width:720px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#93c5fd,#67e8f9,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9c8e8;font-size:16px;margin:0 0 28px;max-width:620px;line-height:1.5}
+.search{display:flex;gap:8px;max-width:760px;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.search label{display:flex;align-items:center;flex:1;background:#fff;border-radius:11px;padding-left:14px}
+.search svg{flex:none;opacity:.45}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:17px;font-weight:500;padding:14px 12px;color:var(--ink);background:transparent;letter-spacing:.04em}
+.search button{border:0;border-radius:11px;background:linear-gradient(135deg,#3b6cf6,#2550d8);color:#fff;font:inherit;font-weight:700;padding:0 26px;cursor:pointer;font-size:15px;box-shadow:0 6px 18px rgba(59,108,246,.45)}
+.search button:hover{filter:brightness(1.08)}
+.row{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap;font-size:13px;color:#9fb3d9}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:3px}
+.seg button{border:0;background:transparent;color:#cfdcf5;font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);font-weight:700}
+.chip{border:1px dashed rgba(255,255,255,.3);background:transparent;color:#e0ecff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{background:rgba(255,255,255,.08)}
+/* MAIN */
+main{margin-top:-84px;padding:0 24px 40px;position:relative;z-index:2}
+.entity{display:none;align-items:center;gap:14px;background:var(--card);border-radius:var(--r);padding:16px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(10,18,40,.05),0 14px 40px rgba(10,18,40,.10)}
+.entity.on{display:flex}
+.avatar{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--acc),var(--vio));font-size:18px}
+.entity h2{margin:0;font-size:18px;letter-spacing:-.01em}.entity p{margin:3px 0 0;color:var(--mut);font-size:13px}
+.entity .sp{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 2px rgba(10,18,40,.05),0 14px 40px rgba(10,18,40,.08);position:relative;overflow:hidden}
+.kpi .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);margin-bottom:12px}
+.kpi small{color:var(--mut);font-size:12.5px;font-weight:500}.kpi div.v{font-size:30px;font-weight:800;margin-top:4px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;color:var(--mut);font-size:12px}
+.kpi:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--c) 18%,transparent),transparent 70%)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(10,18,40,.05),0 10px 30px rgba(10,18,40,.06);overflow:hidden;margin-top:16px}
+.card h3{margin:0;padding:16px 20px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.card h3 .tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef3ff;color:var(--acc)}
+.tag.t{background:#ecfdf5!important;color:#059669!important}.tag.g{background:#f5f3ff!important;color:var(--vio)!important}
+.card h3 .sp{flex:1}.card h3 a.raw{font-size:12px;color:#98a2b3;font-weight:500;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g32{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.body{max-height:560px;overflow:auto;border-top:1px solid var(--line)}
+.body::-webkit-scrollbar{width:8px}.body::-webkit-scrollbar-thumb{background:#dde2ea;border-radius:8px}
+.msg{padding:20px;color:var(--mut);font-size:14px;line-height:1.55}.err{color:var(--bad)}
+.warn{display:flex;gap:8px;align-items:center;color:var(--warn);background:#fffbeb;padding:10px 20px;font-size:13px;border-bottom:1px solid #fde68a}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:#98a2b3;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:#fbfcfe;position:sticky;top:0;z-index:1}
+tbody tr{transition:background .15s}tbody tr:hover td{background:#f7f9fd}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;position:relative}
+td.n .mb{position:absolute;right:16px;bottom:6px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--acc2),var(--acc));opacity:.55}
+td.d{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+td a{color:var(--ink);font-weight:500}td a:hover{color:var(--acc)}
+td small{color:var(--mut);display:block;margin-top:4px;font-size:12px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:#f2f4f7;color:#475467;font-size:11px;font-weight:600;margin-left:6px}
+/* charts */
+.chart{position:relative;height:210px;padding:6px 20px 16px}
+.chart svg{width:100%;height:100%;overflow:visible}
+.chart .gl{stroke:#eef1f6}.chart .yl{fill:#98a2b3;font-size:10px}.chart .xl{fill:#667085;font-size:11px;font-weight:600}
+.chart rect.b{transition:opacity .15s;cursor:pointer}.chart rect.b:hover{opacity:.8}
+.chart .vl{fill:#0a1228;font-size:11px;font-weight:700}
+.tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12px;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
+/* top orgs */
+.top{padding:4px 20px 18px}
+.top .it{padding:10px 0}.top .it+.it{border-top:1px solid var(--line)}
+.top .hd{display:flex;justify-content:space-between;gap:10px;font-size:13px}.top .hd span{font-weight:500}.top .hd b{font-variant-numeric:tabular-nums}
+.top .tr{height:7px;border-radius:7px;background:#f0f3f8;margin-top:7px;overflow:hidden}.top .tr i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--vio),var(--acc));transition:width .6s}
+.gemibox{display:flex;align-items:center;gap:18px;padding:20px;flex-wrap:wrap}
+.gemibox p{margin:0;flex:1;min-width:260px;color:var(--mut);font-size:14px;line-height:1.55}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:12px 18px;cursor:pointer}
+.btn:hover{background:#12264a}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:#f7f9fc}
+.skel{height:12px;border-radius:6px;background:linear-gradient(90deg,#eef2f7,#f8fafc,#eef2f7);background-size:200% 100%;animation:sk 1.2s infinite;margin:16px 20px}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{display:grid;place-items:center;padding:60px 20px;text-align:center;color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin:10px 0 4px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,10px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fade{animation:fd .45s ease both}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;padding:16px 20px 20px;border-top:1px solid var(--line)}
+.sg{border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;background:#fff}
+.sg:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--lv)}
+.sg .h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--lv);text-transform:uppercase;letter-spacing:.05em}
+.sg .t{font-size:14px;font-weight:700;margin:6px 0 4px;color:var(--ink)}
+.sg .x{font-size:13px;color:var(--mut);line-height:1.5}
+.sg .big{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.lv-hi{--lv:#dc2626}.lv-md{--lv:#d97706}.lv-lo{--lv:#059669}.lv-in{--lv:#3b6cf6}
+.disc{padding:0 20px 16px;color:#98a2b3;font-size:12px}
+.paste{padding:4px 20px 20px}
+.paste textarea{width:100%;min-height:110px;border:1.5px dashed #c7d2fe;border-radius:12px;padding:12px 14px;font:inherit;font-size:13px;color:var(--ink);background:#f8faff;resize:vertical;outline:none}
+.paste textarea:focus{border-color:var(--acc);background:#fff}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:13px;color:var(--mut)}
+.steps span{display:inline-flex;align-items:center;gap:7px}.steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eef3ff;color:var(--acc);font-size:11px}
+.prow{display:flex;gap:8px;margin-top:10px;align-items:center}
+.share{display:inline-block;min-width:90px}.share i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--acc));margin-top:5px}
+.stat{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}.stat.a{background:#ecfdf5;color:#059669}.stat.i{background:#f2f4f7;color:#667085}
+.retry{margin:14px 20px}
+footer{color:#98a2b3;font-size:12px;text-align:center;padding:24px 0 10px}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2,.g32{grid-template-columns:1fr}h1{font-size:32px}.srcs{display:none}}
+</style></head><body>
+<section class="hero"><div class="wrap">
+ <nav><div class="brand"><span class="logo">Δ</span>ΔΙΑΦΑΝΕΙΑ</div>
+  <div class="srcs"><span><i></i>ΚΗΜΔΗΣ</span><span><i></i>Διαύγεια</span><span><i style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></i>ΓΕΜΗ</span></div></nav>
+ <h1>Ποιος παίρνει <em>δημόσιο χρήμα</em>;</h1>
+ <p class="sub">Βάλε ένα ΑΦΜ και δες σε δευτερόλεπτα τις συμβάσεις, τις πληρωμές και τις αποφάσεις του Δημοσίου προς την εταιρεία.</p>
+ <form class="search" id="f"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a1228" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" inputmode="numeric" maxlength="12" placeholder="ΑΦΜ εταιρείας, 9 ψηφία" autofocus></label><button>Αναζήτηση</button></form>
+ <div class="row"><span class="seg" id="yrs"></span>
+  <span style="margin-left:8px">Δοκίμασε:</span>
+  <button class="chip" data-ex="094079101">ΕΥΔΑΠ</button>
+  <button class="chip" data-ex="996857487">Reporters United</button>
+ </div>
+</div></section>
+<main><div class="wrap">
+ <div class="entity" id="ent"><div class="avatar" id="av">Δ</div><div><h2 id="en">–</h2><p id="ep">–</p></div><span class="sp"></span><button class="btn ghost" id="share">Αντιγραφή συνδέσμου</button></div>
+ <div class="kpis">
+  <div class="kpi" style="--c:#3b6cf6"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><small>Συμβάσεις ΚΗΜΔΗΣ</small><div class="v" id="k1">–</div><em id="k1e">&nbsp;</em></div>
+  <div class="kpi" style="--c:#06b6d4"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7a6 6 0 1 0 0 10M4 10h9M4 14h9"/></svg></div><small>Αξία συμβάσεων, χωρίς ΦΠΑ</small><div class="v" id="k2">–</div><em id="k2e">&nbsp;</em></div>
+  <div class="kpi" style="--c:#10b981"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><small>Αποφάσεις Διαύγειας</small><div class="v" id="k3">–</div><em id="k3e">&nbsp;</em></div>
+  <div class="kpi" style="--c:#8b5cf6"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div><small>Δημόσιοι φορείς</small><div class="v" id="k4">–</div><em>που ανέθεσαν συμβάσεις</em></div>
+ </div>
+ <div id="start" class="card"><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b>Ξεκίνα με ένα ΑΦΜ</b>Ή πάτα ένα από τα παραδείγματα επάνω.</div></div>
+ <div id="res" style="display:none">
+ <div class="card" id="c-gemi"><h3>Διοίκηση & εταίροι <span class="tag g">ΓΕΜΗ</span><span class="sp"></span><a class="raw" data-raw="gemi">raw</a></h3><div class="body"></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Αξία συμβάσεων ανά έτος <span class="tag">ΚΗΜΔΗΣ</span></h3><div id="ch1" class="chart"></div></div>
+  <div class="card"><h3>Αποφάσεις ανά έτος <span class="tag t">Διαύγεια</span></h3><div id="ch2" class="chart"></div></div>
+ </div>
+ <div class="card"><h3>Μοτίβα & σήματα <span class="tag" style="background:#fef2f2;color:#dc2626">Αυτόματη ανάλυση</span></h3><div id="sig" class="sig"></div><div class="disc">Τα σήματα είναι στατιστικές ενδείξεις για περαιτέρω έλεγχο, όχι απόδειξη παρατυπίας.</div></div>
+ <div class="g32">
+  <div class="card" id="c-khmdhs"><h3>Συμβάσεις <span class="tag">ΚΗΜΔΗΣ</span><span class="sp"></span><a class="raw" data-raw="khmdhs">raw</a></h3><div class="body"></div></div>
+  <div class="card"><h3>Ποιοι φορείς πληρώνουν <span class="tag">ΚΗΜΔΗΣ</span></h3><div id="topo" class="top"></div></div>
+ </div>
+ <div class="card" id="c-diavgeia"><h3>Αποφάσεις & πληρωμές <span class="tag t">Διαύγεια</span><span class="sp"></span><a class="raw" data-raw="diavgeia">raw</a></h3><div class="body"></div></div>
+ </div>
+ <footer>Ανοιχτά δεδομένα από ΚΗΜΔΗΣ, Διαύγεια και ΓΕΜΗ · τα ποσά συμβάσεων είναι χωρίς ΦΠΑ</footer>
+</div></main>
+<div class="tip" id="tip"></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), raw={};let YEARS=5;
+const eur=v=>v==null||isNaN(v)?'–':new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+const num=v=>new Intl.NumberFormat('el-GR').format(v||0);
+const short=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+'M':v>=1e3?Math.round(v/1e3)+'K':String(Math.round(v));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const body=id=>$(`#c-${id} .body`);
+const skel=el=>el.innerHTML='<div class="skel"></div><div class="skel" style="width:72%"></div><div class="skel" style="width:86%"></div><div class="skel" style="width:60%"></div>';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2300)};
+async function api(p){const r=await fetch(p);return r.json();}
+function count(el,to,fmt){const t0=performance.now(),d=700;(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(f);})(t0);}
+$('#yrs').innerHTML=[1,3,5,10].map(y=>`<button data-y="${y}" class="${y===YEARS?'on':''}">${y} ${y>1?'χρόνια':'χρόνος'}</button>`).join('');
+const tip=$('#tip');
+document.addEventListener('mousemove',e=>{tip.style.left=e.clientX+12+'px';tip.style.top=e.clientY-34+'px'});
+document.addEventListener('mouseover',e=>{const t=e.target.dataset?.tip;if(t){tip.textContent=t;tip.style.opacity=1}else tip.style.opacity=0});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-raw],[data-y],[data-ex],[data-gemi],[data-copy]');if(!t)return;
+ if(t.dataset.raw){e.preventDefault();body(t.dataset.raw).innerHTML=`<pre style="margin:0;padding:16px;font-size:11px;white-space:pre-wrap;background:#0a1228;color:#cbd5e1">${esc(JSON.stringify(raw[t.dataset.raw],null,2))}</pre>`;}
+ if(t.dataset.y){YEARS=+t.dataset.y;document.querySelectorAll('[data-y]').forEach(b=>b.classList.toggle('on',+b.dataset.y===YEARS));if($('#q').value.trim())run();}
+ if(t.dataset.ex){$('#q').value=t.dataset.ex;run();}
+ if(t.dataset.gemi){e.preventDefault();gemiDetail(t.dataset.gemi);}
+ if(t.dataset.copy){navigator.clipboard?.writeText(t.dataset.copy).then(()=>toast('Το ΑΦΜ αντιγράφηκε · κάνε επικόλληση στο ΓΕΜΗ'),()=>{});window.open('https://publicity.businessportal.gr/','_blank');}
+});
+$('#share').onclick=()=>navigator.clipboard?.writeText(location.href).then(()=>toast('Ο σύνδεσμος αντιγράφηκε'));
+const arr=d=>Array.isArray(d)?d:(d?.searchResults||d?.results||d?.content||d?.companies||[]);
+function yearRange(){const now=new Date().getFullYear(),o={};for(let y=now-YEARS+1;y<=now;y++)o[y]=0;return o;}
+function chart(el,data,fmt,c1,c2,unit){
+ const ys=Object.keys(data).sort(),W=600,H=180,pl=38,pb=22,pt=18,n=ys.length,mx=Math.max(...ys.map(y=>data[y]),1);
+ const nice=Math.pow(10,Math.floor(Math.log10(mx))),top=Math.ceil(mx/nice)*nice||1,bw=Math.min(54,(W-pl)/n*.55),step=(W-pl)/n;
+ const id='g'+Math.random().toString(36).slice(2,7);
+ let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`;
+ for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);s+=`<line class="gl" x1="${pl}" x2="${W}" y1="${y}" y2="${y}"/><text class="yl" x="${pl-8}" y="${y+3}" text-anchor="end">${fmt(top*i/4)}</text>`;}
+ ys.forEach((y,i)=>{const v=data[y],h=(H-pt-pb)*v/top,x=pl+step*i+(step-bw)/2,yy=H-pb-h;
+  s+=`<rect class="b" x="${x}" y="${yy}" width="${bw}" height="${Math.max(h,1.5)}" rx="6" fill="url(#${id})" data-tip="${y}: ${unit(v)}"/>`;
+  if(v)s+=`<text class="vl" x="${x+bw/2}" y="${yy-6}" text-anchor="middle">${fmt(v)}</text>`;
+  s+=`<text class="xl" x="${x+bw/2}" y="${H-4}" text-anchor="middle">${y}</text>`;});
+ $(el).innerHTML=s+'</svg>';$(el).classList.add('fade');
+}
+function entity(name,meta){$('#ent').classList.add('on');$('#en').textContent=name;$('#ep').textContent=meta;$('#av').textContent=(name||'Δ').replace(/[^Α-ΩA-Z0-9]/gi,'').slice(0,1).toUpperCase()||'Δ';}
+async function gemiDetail(id){
+ skel(body('gemi'));const d=await api(`/api/gemi?id=${id}`);raw.gemi=d;
+ const c=d.company||{};const ps=arr(d.persons);entity(c.coNameEl||c.name,`ΑΦΜ ${c.afm||''} · ΓΕΜΗ ${c.arGemi||id} · ${c.legalType?.descr||''} · ${c.status?.descr||''}`);
+ body('gemi').innerHTML=`<table class="fade"><thead><tr><th>Πρόσωπο</th><th>Ιδιότητα</th><th>Ποσοστό</th><th>Από</th><th>Έως</th></tr></thead><tbody>${ps.map(p=>`<tr><td><b>${esc(p.personName||[p.lastName,p.firstName].join(' '))}</b></td><td>${esc(p.capacityDescr||p.capacity)}</td><td>${esc(p.percentage??'')}</td><td class=d>${esc(p.dateFrom||'')}</td><td class=d>${esc(p.dateTo||'…')}</td></tr>`).join('')||'<tr><td colspan=5>Χωρίς πρόσωπα</td></tr>'}</tbody></table>`;
+}
+async function gemi(q){
+ skel(body('gemi'));const d=await api(`/api/gemi?q=${encodeURIComponent(q)}`);raw.gemi=d;
+ if(d.error&&/GEMI_API_KEY/.test(d.error)&&/^\d{9}$/.test(q))return gemiPasteBox(q);
+ if(d.error){const afm=/^\d{9}$/.test(q);return body('gemi').innerHTML=`<div class="gemibox fade"><p>${/GEMI_API_KEY/.test(d.error)?'Η διοίκηση και οι εταίροι θα εμφανίζονται εδώ αυτόματα μόλις μπει το δωρεάν κλειδί του ΓΕΜΗ. Μέχρι τότε, με ένα κλικ αντιγράφεται το ΑΦΜ και ανοίγει η αναζήτηση του ΓΕΜΗ.':esc(d.error)}</p>${afm?`<button class="btn" data-copy="${esc(q)}">Άνοιγμα στο ΓΕΜΗ <span>↗</span></button>`:''}</div>`;}
+ const list=arr(d.results);
+ if(list.length===1)return gemiDetail(list[0].arGemi);
+ body('gemi').innerHTML=list.length?`<table class="fade"><thead><tr><th>Επωνυμία</th><th>ΑΦΜ</th><th>ΓΕΜΗ</th><th>Κατάσταση</th></tr></thead><tbody>${list.map(c=>`<tr><td><a href="#" data-gemi="${esc(c.arGemi)}">${esc(c.coNameEl||c.name)}</a></td><td>${esc(c.afm)}</td><td>${esc(c.arGemi)}</td><td>${esc(c.status?.descr||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="msg">Δεν βρέθηκε εταιρεία.</div>';
+}
+async function khmdhs(q){
+ skel(body('khmdhs'));skel($('#ch1'));skel($('#topo'));
+ const ck=`k:${q}:${YEARS}`,c=LS.get(ck);let d;
+ if(c&&Date.now()-c.t<36e5)d=c.d;else{d=await api(`/api/khmdhs?q=${encodeURIComponent(q)}&years=${YEARS}`);if(!d.warning&&!d.error)LS.set(ck,{t:Date.now(),d});}
+ raw.khmdhs=d;STATE.k=d;signals();
+ if(d.warning&&!d.items?.length){body('khmdhs').innerHTML=`<div class="warn">⚠ Το ΚΗΜΔΗΣ δεν απάντησε (πολλά αιτήματα). Περίμενε λίγο.</div><button class="btn retry" id="rk">Δοκίμασε ξανά</button>`;$('#ch1').innerHTML='<div class="msg">Αναμονή για ΚΗΜΔΗΣ…</div>';$('#topo').innerHTML='';['#k1','#k2','#k4'].forEach(k=>$(k).textContent='–');$('#rk').onclick=()=>khmdhs(q);return;}
+ if(d.note||d.error&&!d.items?.length){body('khmdhs').innerHTML=`<div class="msg ${d.error?'err':''}">${esc(d.note||d.error)}</div>`;$('#ch1').innerHTML='';$('#topo').innerHTML='';return;}
+ const it=d.items,sum=it.reduce((s,x)=>s+(+x.amount||0),0),by=yearRange(),orgs={},mxa=Math.max(...it.map(x=>+x.amount||0),1);
+ it.forEach(x=>{const y=(x.date||'').slice(0,4);if(y in by)by[y]+=+x.amount||0;if(x.org)orgs[x.org]=(orgs[x.org]||0)+(+x.amount||0);});
+ count($('#k1'),d.total,v=>num(Math.round(v)));$('#k1e').textContent=`τελευταία ${YEARS} ${YEARS>1?'χρόνια':'χρόνος'}`;
+ count($('#k2'),sum,eur);$('#k2e').textContent=it.length?`μέση σύμβαση ${eur(sum/it.length)}`:' ';
+ count($('#k4'),Object.keys(orgs).length,v=>num(Math.round(v)));
+ chart('#ch1',by,short,'#7aa2ff','#3b6cf6',eur);
+ const nm=it.find(x=>x.contractor)?.contractor;if(nm&&$('#en').textContent.startsWith('ΑΦΜ'))entity(nm,`ΑΦΜ ${q} · ανάδοχος δημοσίων συμβάσεων`);
+ const top=Object.entries(orgs).sort((a,b)=>b[1]-a[1]).slice(0,8),tm=top[0]?.[1]||1;
+ $('#topo').innerHTML=top.length?top.map(([o,v])=>`<div class="it fade"><div class="hd"><span>${esc(o)}</span><b>${eur(v)}</b></div><div class="tr"><i style="width:${v/tm*100}%"></i></div></div>`).join(''):'<div class="msg">Χωρίς συμβάσεις στην περίοδο.</div>';
+ body('khmdhs').innerHTML=(d.warning?`<div class="warn">⚠ ${esc(d.warning)}</div>`:'')+(it.length?`<table class="fade"><thead><tr><th>Ημ/νία</th><th>Αντικείμενο</th><th style="text-align:right">Ποσό</th></tr></thead><tbody>${it.map(x=>`<tr><td class=d>${esc((x.date||'').slice(0,10).split('-').reverse().join('/'))}</td><td><a href="${esc(x.url)}" target=_blank>${esc(x.title)}</a><small>${esc(x.org)}${x.procedure?` · ${esc(x.procedure)}`:''}</small></td><td class=n>${eur(x.amount)}<span class="mb" style="width:${Math.max(4,(+x.amount||0)/mxa*90)}px"></span></td></tr>`).join('')}</tbody></table>`:'<div class="msg">Καμία σύμβαση στην περίοδο.</div>');
+}
+async function diavgeia(q){
+ skel(body('diavgeia'));skel($('#ch2'));
+ const d=await api(`/api/diavgeia?q=${encodeURIComponent(q)}&years=${YEARS}`);raw.diavgeia=d;STATE.d=d;signals();
+ if(d.error){body('diavgeia').innerHTML=`<div class="msg err">${esc(d.error)}</div>`;return;}
+ count($('#k3'),d.total,v=>num(Math.round(v)));$('#k3e').textContent=d.items.length<d.total?`εμφανίζονται οι ${num(d.items.length)} πιο πρόσφατες`:' ';
+ const by=yearRange();Object.entries(d.byYear||{}).forEach(([y,v])=>{if(y in by)by[y]+=v;});chart('#ch2',by,short,'#6ee7b7','#10b981',v=>num(v)+' αποφάσεις');
+ const mxa=Math.max(...d.items.map(x=>+x.amount||0),1);
+ body('diavgeia').innerHTML=d.items.length?`<table class="fade"><thead><tr><th>Ημ/νία</th><th>Θέμα</th><th>Φορέας</th><th style="text-align:right">Ποσό</th></tr></thead><tbody>${d.items.map(x=>`<tr><td class=d>${esc(new Date(x.date).toLocaleDateString('el-GR'))}</td><td><a href="${esc(x.url)}" target=_blank>${esc(x.subject)}</a><span class=pill>${esc(x.type)}</span></td><td><small style="margin:0">${esc(x.org)}</small></td><td class=n>${eur(x.amount)}${x.amount?`<span class="mb" style="width:${Math.max(4,x.amount/mxa*90)}px"></span>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="msg">Καμία απόφαση στην περίοδο.</div>';
+}
+
+// ---------- ΓΕΜΗ χειροκίνητα: επικόλληση σελίδας ----------
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function parseGemi(txt){
+ const L=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out={persons:[]};
+ const gi=L.findIndex(x=>/^ΑΦΜ$/.test(x));if(gi>=0)out.afm=(L[gi+1]||'').replace(/\D/g,'');
+ const ni=L.findIndex(x=>/^Επωνυμία με λατινικούς/.test(x));
+ const ti=L.findIndex(x=>/Follow this company|Ακολουθήστε/.test(x));out.name=ti>0?L[ti-1]:null;
+ const fi=L.findIndex(x=>/^Νομική Μορφή$/.test(x));if(fi>=0)out.form=L[fi+1];
+ const si=L.findIndex(x=>/^Κατάσταση$/.test(x));if(si>=0)out.status=L[si+1];
+ const di=L.findIndex(x=>/^Ημ\/νία Σύστασης$/.test(x));if(di>=0)out.founded=L[di+1];
+ for(let i=1;i<L.length;i++){
+  if(!/^(Ενεργός|Ανενεργός)$/.test(L[i]))continue;
+  const name=L[i-1],m=(L[i+1]||'').match(/από\s*([\d/]+)\s*έως\s*([\d/.]+)/);
+  if(!/^[Α-ΩA-ZΆ-Ώ][Α-ΩA-ZΆ-Ώ .'\-&]+$/.test(name))continue;
+  let j=i+2;const cat=L[j]||'',role=L[j+1]||'';let pct=L[j+2]||'';
+  if(!/%|^-$/.test(pct))pct='';
+  out.persons.push({name,active:L[i]==='Ενεργός',from:m?.[1]||'',to:m&&!/\.\.\./.test(m[2])?m[2]:'',cat,role,pct:pct==='-'?'':pct});
+ }
+ // ενοποίηση ίδιου προσώπου (διαχειριστής + εταίρος)
+ const by={};out.persons.forEach(p=>{const k=p.name;if(!by[k])by[k]={...p,roles:[p.role]};else{by[k].roles.push(p.role);if(p.pct)by[k].pct=p.pct;}});
+ out.people=Object.values(by);return out;
+}
+function renderGemiManual(g,afm){
+ const ps=g.people||[];
+ if(g.name)entity(g.name,[afm&&`ΑΦΜ ${afm}`,g.form,g.status,g.founded&&`σύσταση ${g.founded}`].filter(Boolean).join(' · '));
+ body('gemi').innerHTML=`<table class="fade"><thead><tr><th>Πρόσωπο</th><th>Ρόλος</th><th>Μερίδιο</th><th>Θητεία</th><th>Κατάσταση</th></tr></thead><tbody>${ps.map(p=>{const n=parseFloat((p.pct||'').replace(',','.'));return `<tr><td><b>${esc(p.name)}</b></td><td>${esc([...new Set(p.roles)].join(' · '))}</td><td>${p.pct?`<span class="share">${esc(p.pct)}<i style="width:${isNaN(n)?0:n}%"></i></span>`:'–'}</td><td class=d>${esc(p.from)} → ${esc(p.to||'σήμερα')}</td><td><span class="stat ${p.active?'a':'i'}">${p.active?'Ενεργός':'Ανενεργός'}</span></td></tr>`}).join('')||'<tr><td colspan=5>Δεν αναγνωρίστηκαν πρόσωπα στο κείμενο.</td></tr>'}</tbody></table>
+ <div class="prow" style="padding:12px 20px 16px"><button class="btn ghost" id="gemiEdit">Νέα επικόλληση</button><span style="color:var(--mut);font-size:12px">Αποθηκεύτηκε σε αυτόν τον browser για το ΑΦΜ ${esc(afm)}</span></div>`;
+ $('#gemiEdit').onclick=()=>gemiPasteBox(afm,true);
+}
+function gemiPasteBox(afm,force){
+ const saved=!force&&LS.get('gemi:'+afm);if(saved)return renderGemiManual(saved,afm);
+ body('gemi').innerHTML=`<div class="paste fade"><div class="steps" style="margin-top:14px"><span><b>1</b>Άνοιξε τη σελίδα της εταιρείας στο ΓΕΜΗ</span><span><b>2</b>Ctrl+A και Ctrl+C</span><span><b>3</b>Επικόλλησε εδώ</span></div>
+ <textarea id="gtxt" placeholder="Επικόλλησε εδώ όλο το κείμενο της σελίδας ΓΕΜΗ…"></textarea>
+ <div class="prow"><button class="btn" data-copy="${esc(afm)}">Άνοιγμα ΓΕΜΗ ↗</button><span style="color:var(--mut);font-size:12px">Μόλις επικολλήσεις, η ανάλυση γίνεται αυτόματα.</span></div></div>`;
+ $('#gtxt').addEventListener('input',e=>{const g=parseGemi(e.target.value);if(g.people.length){if(g.afm&&afm&&g.afm!==afm)toast(`Προσοχή: το ΑΦΜ της σελίδας είναι ${g.afm}`);LS.set('gemi:'+afm,g);renderGemiManual(g,afm);toast(`Βρέθηκαν ${g.people.length} πρόσωπα`);}});
+}
+
+// ---------- Μοτίβα ----------
+const STATE={};
+function signals(){
+ const K=STATE.k?.items||[],D=STATE.d?.items||[],out=[];
+ if(!STATE.k&&!STATE.d)return;
+ const sum=K.reduce((s,x)=>s+(+x.amount||0),0);
+ if(K.length){
+  const dir=K.filter(x=>/απευθείας/i.test(x.procedure||'')),dv=dir.reduce((s,x)=>s+(+x.amount||0),0),dp=K.length?dir.length/K.length:0;
+  out.push({lv:dp>=.8?'hi':dp>=.5?'md':'lo',h:'Τρόπος ανάθεσης',big:Math.round(dp*100)+'%',t:'απευθείας αναθέσεις',x:`${dir.length} από ${K.length} συμβάσεις (${eur(dv)}) δόθηκαν χωρίς διαγωνισμό.`});
+  const near=K.filter(x=>{const a=+x.amount||0;return (a>=27000&&a<30000)||(a>=54000&&a<60000);});
+  if(near.length)out.push({lv:near.length>=3?'hi':'md',h:'Κοντά στο όριο',big:near.length,t:'συμβάσεις λίγο κάτω από το όριο απευθείας ανάθεσης',x:`Ποσά στο 90–100% του ορίου 30.000 € (υπηρεσίες/προμήθειες) ή 60.000 € (έργα). Μπορεί να δείχνει κατάτμηση.`});
+  else out.push({lv:'lo',h:'Κοντά στο όριο',big:'0',t:'συμβάσεις λίγο κάτω από τα όρια',x:'Δεν βρέθηκαν ποσά ύποπτα κοντά στα 30.000 € ή 60.000 €.'});
+  const orgs={};K.forEach(x=>{if(x.org)orgs[x.org]=(orgs[x.org]||0)+(+x.amount||0)});
+  const top=Object.entries(orgs).sort((a,b)=>b[1]-a[1])[0];
+  if(top&&sum){const sh=top[1]/sum;out.push({lv:sh>=.7&&Object.keys(orgs).length>1?'hi':sh>=.5?'md':'lo',h:'Συγκέντρωση',big:Math.round(sh*100)+'%',t:'της αξίας από έναν φορέα',x:`${esc(top[0])}. Σύνολο φορέων: ${Object.keys(orgs).length}.`});}
+  // επαναλαμβανόμενες αναθέσεις από τον ίδιο φορέα σε 90 ημέρες
+  const g={};K.forEach(x=>{if(x.org&&x.date)(g[x.org]=g[x.org]||[]).push(new Date(x.date))});
+  let rep=null;for(const[o,ds]of Object.entries(g)){ds.sort((a,b)=>a-b);for(let i=0;i+2<ds.length;i++)if(ds[i+2]-ds[i]<=90*864e5){rep=o;break}if(rep)break;}
+  out.push(rep?{lv:'md',h:'Επαναλήψεις',big:'≥3',t:'συμβάσεις από τον ίδιο φορέα σε 90 ημέρες',x:`${esc(rep)}. Πολλές μικρές αναθέσεις σε σύντομο διάστημα αξίζουν έλεγχο για κατάτμηση.`}:{lv:'lo',h:'Επαναλήψεις',big:'–',t:'χωρίς πυκνές επαναλήψεις',x:'Κανένας φορέας δεν έδωσε 3+ συμβάσεις μέσα σε 90 ημέρες.'});
+  const dec=K.filter(x=>(x.date||'').slice(5,7)==='12'),dsh=dec.length/K.length;
+  if(dsh>=.3&&K.length>=4)out.push({lv:'md',h:'Τέλος χρονιάς',big:Math.round(dsh*100)+'%',t:'των συμβάσεων τον Δεκέμβριο',x:'Συγκέντρωση στο τέλος του έτους, συχνά για «απορρόφηση» προϋπολογισμού.'});
+  const ys={};K.forEach(x=>{const y=(x.date||'').slice(0,4);ys[y]=(ys[y]||0)+(+x.amount||0)});
+  const yk=Object.keys(ys).sort(),now=new Date().getFullYear();
+  if(yk.length>=2){const last=ys[now-1]||0,prev=ys[now-2]||0;if(prev>0){const ch=(last-prev)/prev;out.push({lv:ch>=1?'md':'in',h:'Τάση',big:(ch>=0?'+':'')+Math.round(ch*100)+'%',t:`αξία ${now-1} έναντι ${now-2}`,x:ch>=1?'Απότομη αύξηση δημόσιων εσόδων από τη μια χρονιά στην άλλη.':'Μεταβολή της αξίας συμβάσεων ανά έτος.'});}}
+  const big=K.reduce((m,x)=>(+x.amount||0)>(+m?.amount||0)?x:m,null);
+  if(big&&sum)out.push({lv:'in',h:'Μεγαλύτερη σύμβαση',big:eur(big.amount),t:Math.round(big.amount/sum*100)+'% του συνόλου',x:`${esc(big.title)} · ${esc(big.org)}`});
+ }
+ if(D.length){
+  const o={};D.forEach(x=>o[x.org]=(o[x.org]||0)+1);const t=Object.entries(o).sort((a,b)=>b[1]-a[1]);
+  out.push({lv:'in',h:'Διαύγεια',big:num(t.length),t:'διαφορετικοί φορείς με αποφάσεις',x:`Συχνότερος: ${esc(t[0][0])} (${t[0][1]} από τις ${D.length} πιο πρόσφατες).`});
+  if(STATE.k&&!K.length&&STATE.d.total>0)out.push({lv:'md',h:'Ασυμφωνία',big:'0 / '+num(STATE.d.total),t:'συμβάσεις ΚΗΜΔΗΣ έναντι αποφάσεων Διαύγειας',x:'Υπάρχουν πληρωμές/αποφάσεις χωρίς αντίστοιχες συμβάσεις στο ΚΗΜΔΗΣ στην περίοδο (ή το ΚΗΜΔΗΣ δεν απάντησε).'});
+ }
+ const L={hi:'Υψηλό',md:'Μέτριο',lo:'Χαμηλό',in:'Πληροφορία'};
+ $('#sig').innerHTML=out.length?out.map(s=>`<div class="sg lv-${s.lv} fade"><div class="h">● ${s.h}<span style="margin-left:auto;opacity:.8">${L[s.lv]}</span></div><div class="big">${s.big}</div><div class="t">${s.t}</div><div class="x">${s.x}</div></div>`).join(''):'<div class="msg">Χωρίς αρκετά δεδομένα.</div>';
+}
+
+function run(){const q=$('#q').value.trim().replace(/\s/g,'');if(!q)return;
+ STATE.k=STATE.d=null;$('#sig').innerHTML='<div class="skel" style="width:100%"></div>';
+ $('#start').style.display='none';$('#res').style.display='';
+ ['#k1','#k2','#k3','#k4'].forEach(k=>$(k).textContent='…');
+ entity(`ΑΦΜ ${q}`,'Φόρτωση στοιχείων…');
+ history.replaceState(null,'',`?afm=${encodeURIComponent(q)}&y=${YEARS}`);
+ gemi(q);khmdhs(q);diavgeia(q).then(()=>{if($('#en').textContent.startsWith('ΑΦΜ')&&$('#ep').textContent.startsWith('Φόρτωση'))$('#ep').textContent=`Ανάδοχος / δικαιούχος · τελευταία ${YEARS} ${YEARS>1?'χρόνια':'χρόνος'}`;});}
+$('#f').onsubmit=e=>{e.preventDefault();run();};
+const P=new URLSearchParams(location.search);if(P.get('y')){YEARS=+P.get('y');document.querySelectorAll('[data-y]').forEach(b=>b.classList.toggle('on',+b.dataset.y===YEARS));}
+if(P.get('afm')){$('#q').value=P.get('afm');run();}
+</script></body></html>

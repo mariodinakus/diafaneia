@@ -1,0 +1,39 @@
+import { getJSON, send, afmOk } from './_util.js';
+const BASE = 'https://diavgeia.gov.gr/opendata';
+const dt = x => x.toISOString().slice(0, 19);
+const findAmount = o => { if (!o || typeof o !== 'object') return null; if (typeof o.amount === 'number') return o.amount;
+  for (const v of Object.values(o)) { const a = findAmount(v); if (a != null) return a; } return null; };
+export default async function handler(req, res) {
+  const { q = '', years = 5 } = req.query;
+  const Y = Math.max(1, Math.min(+years || 5, 10));
+  try {
+    let decisions = [], total = 0, byYear = {};
+    if (afmOk(q)) {
+      const now = Date.now(), H = 182 * 864e5, n = Y * 2;
+      const windows = [...Array(n).keys()].map(i => [new Date(now - (i + 1) * H + 864e5), new Date(now - i * H)]);
+      for (let k = 0; k < n; k += 6) {
+        const rs = await Promise.all(windows.slice(k, k + 6).map(([f, t]) => {
+          const query = `receiverAFM:"${q.trim()}" AND issueDate:[DT(${dt(f)}) TO DT(${dt(t)})]`;
+          return getJSON(`${BASE}/search/advanced.json?q=${encodeURIComponent(query)}&size=50&sort=recent`).then(r => ({ r, t }));
+        }));
+        for (const { r, t } of rs) {
+          const c = r.data?.info?.total || 0; total += c;
+          const y = t.getFullYear(); byYear[y] = (byYear[y] || 0) + c;
+          decisions.push(...(r.data?.decisions || []));
+        }
+      }
+    } else {
+      const r = await getJSON(`${BASE}/search.json?term=${encodeURIComponent(q)}&size=100&sort=recent`);
+      decisions = r.data?.decisions || []; total = r.data?.info?.total || decisions.length;
+    }
+    const ids = [...new Set(decisions.map(x => x.organizationId))].slice(0, 60);
+    const names = {};
+    await Promise.all(ids.map(id => getJSON(`${BASE}/organizations/${id}.json`).then(r => { if (r.data?.label) names[id] = r.data.label; }).catch(() => {})));
+    const items = decisions.map(x => ({
+      ada: x.ada, subject: x.subject, date: x.issueDate, type: x.decisionTypeId,
+      org: names[x.organizationId] || `Φορέας ${x.organizationId}`,
+      url: x.documentUrl || `https://diavgeia.gov.gr/decision/view/${x.ada}`, amount: findAmount(x.extraFieldValues)
+    })).sort((a, b) => b.date - a.date);
+    send(res, { source: 'Διαύγεια', years: Y, total, byYear, items }, 3600);
+  } catch (e) { send(res, { source: 'Διαύγεια', error: String(e) }, 0); }
+}
