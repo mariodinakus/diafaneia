@@ -9,16 +9,21 @@ export default async function handler(req, res) {
   try {
     let decisions = [], total = 0, byYear = {};
     if (afmOk(q)) {
-      const now = Date.now(), H = 182 * 864e5, n = Y * 2;
-      const windows = [...Array(n).keys()].map(i => [new Date(now - (i + 1) * H + 864e5), new Date(now - i * H)]);
+      const Y0 = new Date().getFullYear() - Y + 1, now = new Date();
+      const windows = [];
+      for (let y = Y0; y <= now.getFullYear(); y++) for (const h of [0, 1]) {
+        const f = new Date(Date.UTC(y, h * 6, 1)), t = new Date(Date.UTC(y, h * 6 + 6, 1) - 1000);
+        if (f <= now) windows.push([f, t > now ? now : t, y]);
+      }
+      const n = windows.length;
       for (let k = 0; k < n; k += 6) {
-        const rs = await Promise.all(windows.slice(k, k + 6).map(([f, t]) => {
+        const rs = await Promise.all(windows.slice(k, k + 6).map(([f, t, y]) => {
           const query = `receiverAFM:"${q.trim()}" AND issueDate:[DT(${dt(f)}) TO DT(${dt(t)})]`;
-          return getJSON(`${BASE}/search/advanced.json?q=${encodeURIComponent(query)}&size=50&sort=recent`).then(r => ({ r, t }));
+          return getJSON(`${BASE}/search/advanced.json?q=${encodeURIComponent(query)}&size=50&sort=recent`).then(r => ({ r, y }));
         }));
-        for (const { r, t } of rs) {
+        for (const { r, y } of rs) {
           const c = r.data?.info?.total || 0; total += c;
-          const y = t.getFullYear(); byYear[y] = (byYear[y] || 0) + c;
+          byYear[y] = (byYear[y] || 0) + c;
           decisions.push(...(r.data?.decisions || []));
         }
       }

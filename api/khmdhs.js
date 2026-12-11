@@ -23,24 +23,26 @@ export default async function handler(req, res) {
   const { q = '', years = 5 } = req.query;
   if (!afmOk(q)) return send(res, { source: 'ΚΗΜΔΗΣ', items: [], note: 'Το ΚΗΜΔΗΣ αναζητείται μόνο με ΑΦΜ αναδόχου' });
   const Y = Math.max(1, Math.min(+years || 5, 10)), afm = q.trim(), now = new Date();
-  const items = []; let limited = false, total = 0;
+  const items = [], failed = []; let limited = false, total = 0;
   try {
-    for (let i = 0; i < Y; i++) {
-      const to = new Date(now); to.setFullYear(now.getFullYear() - i);
-      const from = new Date(to); from.setFullYear(to.getFullYear() - 1); from.setDate(from.getDate() + 1);
-      for (let p = 0; p < 5; p++) {
-        const r = await query(afm, from, to, p);
-        if (r.status === 429) { limited = true; break; }
-        if (!r.ok) break;
-        const c = r.data?.content || []; items.push(...c.map(x => map(x, afm)));
-        if (p === 0) total += r.data?.totalElements ?? c.length;
-        if (r.data?.last !== false || !c.length) break;
-        await sleep(400);
-      }
+    const nowY = now.getFullYear();
+    for (let y = nowY; y > nowY - Y; y--) {
+      const from = new Date(Date.UTC(y, 0, 1)), to = y === nowY ? now : new Date(Date.UTC(y, 11, 31));
+      try {
+        for (let p = 0; p < 10; p++) {
+          const r = await query(afm, from, to, p);
+          if (r.status === 429) { limited = true; break; }
+          if (!r.ok) { failed.push(y); break; }
+          const c = r.data?.content || []; items.push(...c.map(x => map(x, afm)));
+          if (p === 0) total += r.data?.totalElements ?? c.length;
+          if (r.data?.last !== false || !c.length) break;
+          await sleep(400);
+        }
+      } catch { failed.push(y); }
       if (limited) break;
       await sleep(400);
     }
-    send(res, { source: 'ΚΗΜΔΗΣ', years: Y, total, items,
-      warning: limited ? 'Το ΚΗΜΔΗΣ περιόρισε τα αιτήματα· εμφανίζονται μερικά αποτελέσματα.' : undefined }, limited ? 0 : 3600);
+    send(res, { source: 'ΚΗΜΔΗΣ', years: Y, total, items, failedYears: failed,
+      warning: limited ? 'Το ΚΗΜΔΗΣ περιόρισε τα αιτήματα· εμφανίζονται μερικά αποτελέσματα.' : failed.length ? `Το ΚΗΜΔΗΣ δεν έδωσε στοιχεία για: ${failed.join(', ')}` : undefined }, limited || failed.length ? 0 : 3600);
   } catch (e) { send(res, { source: 'ΚΗΜΔΗΣ', error: String(e), items }, 0); }
 }
