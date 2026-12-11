@@ -274,27 +274,32 @@ async function diavgeia(q){
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 function parseGemi(txt){
  const L=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out={persons:[]};
- const gi=L.findIndex(x=>/^ΑΦΜ$/.test(x));if(gi>=0)out.afm=(L[gi+1]||'').replace(/\D/g,'');
- const ni=L.findIndex(x=>/^Επωνυμία με λατινικούς/.test(x));
- const ti=L.findIndex(x=>/Follow this company|Ακολουθήστε/.test(x));out.name=ti>0?L[ti-1]:null;
- const fi=L.findIndex(x=>/^Νομική Μορφή$/.test(x));if(fi>=0)out.form=L[fi+1];
- const si=L.findIndex(x=>/^Κατάσταση$/.test(x));if(si>=0)out.status=L[si+1];
- const di=L.findIndex(x=>/^Ημ\/νία Σύστασης$/.test(x));if(di>=0)out.founded=L[di+1];
+ const after=re=>{const i=L.findIndex(x=>re.test(x));return i>=0?L[i+1]:undefined};
+ out.afm=(after(/^ΑΦΜ$/)||'').replace(/\D/g,'');
+ const gi=L.findIndex(x=>/^Αριθμός ΓΕΜΗ$/.test(x));out.gemi=gi>=0?L[gi+1]:'';
+ out.name=gi>0?L[gi-1]:(L[L.findIndex(x=>/Follow this company/.test(x))-1]||null);
+ out.title=after(/^Διακριτικοί Τίτλοι$/);if(/Δεν βρέθηκε/.test(out.title||''))out.title='';
+ out.form=after(/^Νομική Μορφή$/);out.status=after(/^Κατάσταση$/);out.founded=after(/^Ημ\/νία Σύστασης$/);
+ out.address=after(/^Διεύθυνση$/);out.web=after(/^Ιστοσελίδα$/);if(/Δεν βρέθηκε/.test(out.web||''))out.web='';
  for(let i=1;i<L.length;i++){
   if(!/^(Ενεργός|Ανενεργός)$/.test(L[i]))continue;
-  const name=L[i-1],m=(L[i+1]||'').match(/από\s*([\d/]+)\s*έως\s*([\d/.]+)/);
+  const name=L[i-1],info=L[i+1]||'';
   if(!/^[Α-ΩA-ZΆ-Ώ][Α-ΩA-ZΆ-Ώ .'\-&]+$/.test(name))continue;
-  let j=i+2;const cat=L[j]||'',role=L[j+1]||'';let pct=L[j+2]||'';
-  if(!/%|^-$/.test(pct))pct='';
-  out.persons.push({name,active:L[i]==='Ενεργός',from:m?.[1]||'',to:m&&!/\.\.\./.test(m[2])?m[2]:'',cat,role,pct:pct==='-'?'':pct});
+  let from='',to='',j=i+2;
+  let m=info.match(/από\s*([\d/]+)\s*έως\s*([\d/.]+)/);
+  if(m){from=m[1];to=/\.\.\./.test(m[2])?'':m[2];}
+  else if(/Ημερομηνία/.test(info)){from=(info.match(/(?:εκλογής|συγκρότησης|έναρξης):\s*([\d/]+)/)||[])[1]||'';to=(info.match(/λήξης:\s*([\d/]+)/)||[])[1]||'';}
+  else j=i+1;
+  const cat=L[j]||'',role=L[j+1]||'';let pct=L[j+2]||'';
+  if(!/%/.test(pct))pct='';
+  out.persons.push({name,active:L[i]==='Ενεργός',from,to,cat,role,pct});
  }
- // ενοποίηση ίδιου προσώπου (διαχειριστής + εταίρος)
- const by={};out.persons.forEach(p=>{const k=p.name;if(!by[k])by[k]={...p,roles:[p.role]};else{by[k].roles.push(p.role);if(p.pct)by[k].pct=p.pct;}});
- out.people=Object.values(by);return out;
+ const by={};out.persons.forEach(p=>{const k=p.name;if(!by[k])by[k]={...p,roles:[p.role]};else{by[k].roles.push(p.role);if(p.pct)by[k].pct=p.pct;if(p.active)by[k].active=true;}});
+ out.people=Object.values(by).sort((a,b)=>(b.active-a.active));return out;
 }
 function renderGemiManual(g,afm){
  const ps=g.people||[];
- if(g.name)entity(g.name,[afm&&`ΑΦΜ ${afm}`,g.form,g.status,g.founded&&`σύσταση ${g.founded}`].filter(Boolean).join(' · '));
+ if(g.name)entity(g.title?`${g.title.split(/\s+ή\s+/)[0]} · ${g.name}`:g.name,[afm&&`ΑΦΜ ${afm}`,g.gemi&&`ΓΕΜΗ ${g.gemi}`,g.form,g.status,g.founded&&`σύσταση ${g.founded}`,g.address].filter(Boolean).join(' · '));
  body('gemi').innerHTML=`<table class="fade"><thead><tr><th>Πρόσωπο</th><th>Ρόλος</th><th>Μερίδιο</th><th>Θητεία</th><th>Κατάσταση</th></tr></thead><tbody>${ps.map(p=>{const n=parseFloat((p.pct||'').replace(',','.'));return `<tr><td><b>${esc(p.name)}</b></td><td>${esc([...new Set(p.roles)].join(' · '))}</td><td>${p.pct?`<span class="share">${esc(p.pct)}<i style="width:${isNaN(n)?0:n}%"></i></span>`:'–'}</td><td class=d>${esc(p.from)} → ${esc(p.to||'σήμερα')}</td><td><span class="stat ${p.active?'a':'i'}">${p.active?'Ενεργός':'Ανενεργός'}</span></td></tr>`}).join('')||'<tr><td colspan=5>Δεν αναγνωρίστηκαν πρόσωπα στο κείμενο.</td></tr>'}</tbody></table>
  <div class="prow" style="padding:12px 20px 16px"><button class="btn ghost" id="gemiEdit">Νέα επικόλληση</button><span style="color:var(--mut);font-size:12px">Αποθηκεύτηκε σε αυτόν τον browser για το ΑΦΜ ${esc(afm)}</span></div>`;
  $('#gemiEdit').onclick=()=>gemiPasteBox(afm,true);
@@ -350,7 +355,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-theme-toggle]')
 addEventListener('scroll',()=>$('#tbar').classList.toggle('on',scrollY>260),{passive:true});
 // ===== ΓΕΜΗ με ένα κλικ (bookmarklet) =====
 const APP=location.origin+'/';
-const BOOKMARKLET="javascript:(()=>{if(!/businessportal\\.gr/.test(location.host)){alert('Άνοιξε πρώτα τη σελίδα μιας εταιρείας στο ΓΕΜΗ');return}const t=document.body.innerText.slice(0,15000);window.open('"+APP+"#gemi='+encodeURIComponent(t),'_blank')})()";
+const BOOKMARKLET="javascript:(()=>{if(!/businessportal\\.gr/.test(location.host)){alert('Άνοιξε πρώτα τη σελίδα μιας εταιρείας στο ΓΕΜΗ');return}document.querySelectorAll('[aria-expanded=\\'false\\']').forEach(b=>{try{b.click()}catch(e){}});setTimeout(()=>{const t=document.body.innerText.slice(0,30000);window.open('"+APP+"#gemi='+encodeURIComponent(t),'_blank')},1500)})()";
 function bmHTML(){return `<div class="bmrow"><a class="bm" href="${BOOKMARKLET.replace(/"/g,'&quot;')}" onclick="event.preventDefault();toast('Σύρε το κουμπί στη γραμμή σελιδοδεικτών')">⚡ ΓΕΜΗ → ΔΙΑΦΑΝΕΙΑ</a><p><b style="color:var(--ink)">Χωρίς αντιγραφή:</b> σύρε το κουμπί στη γραμμή σελιδοδεικτών (μία φορά). Μετά, σε οποιαδήποτε σελίδα εταιρείας στο ΓΕΜΗ πατάς τον σελιδοδείκτη και η εταιρεία ανοίγει εδώ με διοίκηση και εταίρους.</p></div>`;}
 function fromHash(){
  const m=location.hash.match(/^#gemi=(.*)$/s);if(!m)return false;
